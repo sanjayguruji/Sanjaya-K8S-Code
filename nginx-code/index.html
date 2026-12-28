@@ -1,0 +1,1299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Cloud, DevOps & AI | Sanjay Kumar Verma</title>
+
+    <style>
+
+        /* =========================================
+           GLOBAL CSS
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: #080e1c;
+            --primary: #38bdf8;
+            --secondary: #818cf8;
+            --gold: #ffb74d;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* =========================================
+           ANIMATED BACKGROUND
+        ========================================= */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+
+            background:
+                radial-gradient(
+                    ellipse at 10% 10%,
+                    #15365b,
+                    transparent 50%
+                ),
+                radial-gradient(
+                    ellipse at 95% 70%,
+                    #292047,
+                    transparent 55%
+                );
+
+            animation: backgroundGlow 8s infinite alternate;
+        }
+
+        @keyframes backgroundGlow {
+            from {
+                opacity: 0.5;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* =========================================
+           NAVIGATION BAR
+        ========================================= */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+
+            padding: 22px 5%;
+
+            background: rgba(15, 23, 42, 0.85);
+            border-bottom: 1px solid #334155;
+            backdrop-filter: blur(15px);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .monogram {
+            padding: 15px;
+            border-radius: 12px;
+
+            font-size: 24px;
+            font-weight: 900;
+
+            background: linear-gradient(
+                135deg,
+                #0ea5e9,
+                #6366f1
+            );
+
+            box-shadow: 0 0 25px #38bdf833;
+        }
+
+        .brand-title {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 3px;
+            margin-top: 6px;
+        }
+
+        /* =========================================
+           NGINX STATUS
+        ========================================= */
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            color: #4ade80;
+            border: 1px solid #166534;
+            background: #22c55e11;
+
+            padding: 12px 20px;
+            border-radius: 30px;
+
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+
+            border-radius: 50%;
+            background: #4ade80;
+
+            box-shadow: 0 0 15px #4ade80;
+
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        /* =========================================
+           HERO SECTION
+        ========================================= */
+
+        header {
+            text-align: center;
+            padding: 75px 20px 50px;
+
+            animation: fadeIn 1s ease;
+        }
+
+        .eyebrow {
+            color: var(--primary);
+            font-size: 13px;
+            letter-spacing: 5px;
+            font-weight: 600;
+        }
+
+        header h1 {
+            font-size: clamp(35px, 6vw, 75px);
+            line-height: 1.15;
+            font-weight: 800;
+
+            margin: 25px 0;
+        }
+
+        .gradient {
+            background: linear-gradient(
+                90deg,
+                #38bdf8,
+                #818cf8,
+                #c084fc
+            );
+
+            background-clip: text;
+            -webkit-background-clip: text;
+
+            color: transparent;
+        }
+
+        .success {
+            display: inline-block;
+
+            color: #4ade80;
+            background: #22c55e11;
+            border: 1px solid #166534;
+
+            padding: 14px 25px;
+            border-radius: 10px;
+
+            font-size: 16px;
+        }
+
+        .author-label {
+            color: var(--muted);
+            font-size: 18px;
+
+            margin: 35px 0 10px;
+        }
+
+        .author {
+            font-size: clamp(30px, 5vw, 50px);
+            color: var(--gold);
+            font-weight: 800;
+
+            margin: 10px 0 20px;
+
+            text-shadow: 0 0 30px #ffb74d22;
+        }
+
+        .description {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.9;
+
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /* =========================================
+           SECTION HEADING
+        ========================================= */
+
+        .heading {
+            text-align: center;
+            padding: 15px 20px 35px;
+        }
+
+        .heading h2 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        /* =========================================
+           TECHNOLOGY GRID
+        ========================================= */
+
+        .technology-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(250px, 1fr));
+
+            gap: 25px;
+
+            max-width: 1450px;
+            margin: auto;
+
+            padding: 0 25px 60px;
+        }
+
+        .tech-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            position: relative;
+
+            text-align: center;
+            padding: 30px 22px;
+
+            background: linear-gradient(
+                145deg,
+                #17263d,
+                #0f172a
+            );
+
+            border: 1px solid #334155;
+            border-top: 4px solid var(--accent);
+
+            border-radius: 16px;
+
+            transition: all 0.35s ease;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+
+            box-shadow: 0 10px 35px #00000066;
+        }
+
+        /* =========================================
+           TECHNOLOGY LOGOS
+        ========================================= */
+
+        .tech-logo {
+            width: 95px;
+            height: 95px;
+
+            margin: 0 auto 22px;
+            padding: 15px;
+
+            background: #ffffff;
+            border-radius: 18px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            transition: all 0.35s ease;
+        }
+
+        .tech-logo img,
+        .tech-logo svg {
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+        }
+
+        .tech-card:hover .tech-logo {
+            transform: scale(1.1);
+
+            box-shadow: 0 0 25px var(--accent);
+        }
+
+        .tech-card h3 {
+            font-size: 21px;
+            line-height: 1.4;
+
+            margin-bottom: 14px;
+        }
+
+        .tech-card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+
+            margin-bottom: 20px;
+
+            flex: 1;
+        }
+
+        .tech-tag {
+            display: inline-block;
+
+            padding: 7px 14px;
+
+            border-radius: 20px;
+            border: 1px solid var(--accent);
+
+            color: var(--accent);
+
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .logo-fallback {
+            color: #172033;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* =========================================
+           LEARNING PIPELINE
+        ========================================= */
+
+        .journey {
+            max-width: 1250px;
+
+            margin: 0 auto 60px;
+            padding: 35px 25px;
+
+            text-align: center;
+
+            border: 1px solid #334155;
+            border-radius: 16px;
+
+            background: #0f172ab3;
+        }
+
+        .journey h2 {
+            color: var(--primary);
+            font-size: 28px;
+
+            margin-bottom: 30px;
+        }
+
+        .pipeline {
+            display: flex;
+            flex-wrap: wrap;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 15px;
+        }
+
+        .step {
+            padding: 15px 22px;
+
+            border: 1px solid #334155;
+            background: #1e293b;
+
+            border-radius: 9px;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.3s;
+        }
+
+        .step:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+
+            transform: translateY(-5px);
+        }
+
+        .arrow {
+            color: var(--primary);
+            font-size: 24px;
+        }
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        footer {
+            text-align: center;
+
+            padding: 40px 20px;
+
+            background: #0b1220;
+            border-top: 1px solid #334155;
+        }
+
+        footer h3 {
+            color: var(--primary);
+
+            font-size: 17px;
+            letter-spacing: 3px;
+
+            margin-bottom: 20px;
+        }
+
+        .footer-author {
+            color: var(--gold);
+
+            font-size: 24px;
+            font-weight: 700;
+
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            color: var(--muted);
+
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .copyright {
+            color: #64748b;
+
+            font-size: 12px;
+
+            margin-top: 20px;
+        }
+
+        /* =========================================
+           ANIMATIONS
+        ========================================= */
+
+        @keyframes fadeIn {
+
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================================
+           RESPONSIVE DESIGN
+        ========================================= */
+
+        @media (max-width: 600px) {
+
+            nav {
+                justify-content: center;
+            }
+
+            .brand-title {
+                font-size: 16px;
+            }
+
+            .subtitle {
+                letter-spacing: 1px;
+            }
+
+            header {
+                padding-top: 45px;
+            }
+
+            .eyebrow {
+                letter-spacing: 2px;
+            }
+
+            .technology-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .journey {
+                margin: 0 20px 40px;
+            }
+
+            .pipeline {
+                flex-direction: column;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =========================================
+         NAVIGATION BAR
+    ========================================== -->
+
+    <nav>
+
+        <div class="brand">
+
+            <div class="monogram">
+                SKV
+            </div>
+
+            <div>
+
+                <div class="brand-title">
+                    CLOUD | DEVOPS | AI
+                </div>
+
+                <div class="subtitle">
+                    LEARN &bull; BUILD &bull; INNOVATE
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="status">
+
+            <span class="dot"></span>
+
+            NGINX ONLINE
+
+        </div>
+
+    </nav>
+
+
+    <!-- =========================================
+         HERO SECTION
+    ========================================== -->
+
+    <header>
+
+        <div class="eyebrow">
+            MASTER THE FUTURE OF TECHNOLOGY
+        </div>
+
+        <h1>
+
+            Welcome to AWS
+
+            <br>
+
+            <span class="gradient">
+                Cloud Security Lab
+            </span>
+
+        </h1>
+
+        <div class="success">
+
+            &#10003; NGINX Server is Running Successfully
+
+        </div>
+
+        <p class="author-label">
+            DevOps, Cloud and AI by
+        </p>
+
+        <h2 class="author">
+            Sanjay Kumar Verma
+        </h2>
+
+        <p class="description">
+
+            Multi-Cloud &bull;
+            Cloud Security &bull;
+            DevSecOps &bull;
+            Site Reliability Engineering &bull;
+            Containerization &bull;
+            Infrastructure Automation &bull;
+            Agentic AI
+
+        </p>
+
+    </header>
+
+
+    <!-- =========================================
+         TECHNOLOGY SECTION
+    ========================================== -->
+
+    <section class="heading">
+
+        <h2>Explore Technologies</h2>
+
+        <p class="description">
+
+            14 technology domains. Learn modern technologies
+            through practical hands-on labs and real-world
+            implementations.
+
+        </p>
+
+    </section>
+
+
+    <main class="technology-grid">
+
+
+        <!-- =====================================
+             1. AMAZON WEB SERVICES
+             FIXED AWS LOGO - INLINE SVG
+        ====================================== -->
+
+        <article class="tech-card"
+                 style="--accent: #ff9900;">
+
+            <div class="tech-logo">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 160 100"
+                     role="img"
+                     aria-label="AWS Logo">
+
+                    <text
+                        x="80"
+                        y="58"
+                        font-family="Arial, sans-serif"
+                        font-size="68"
+                        font-weight="600"
+                        letter-spacing="-5"
+                        text-anchor="middle"
+                        fill="#232f3e">aws</text>
+
+                    <path
+                        d="M25 70 Q80 105 135 68"
+                        fill="none"
+                        stroke="#ff9900"
+                        stroke-width="6"
+                        stroke-linecap="round"/>
+
+                    <path
+                        d="M119 66 Q131 61 140 64
+                           Q141 74 132 84"
+                        fill="none"
+                        stroke="#ff9900"
+                        stroke-width="5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"/>
+
+                </svg>
+
+            </div>
+
+            <h3>Amazon Web Services</h3>
+
+            <p>
+                AWS cloud infrastructure, networking,
+                security, compute, storage and
+                cloud-native applications.
+            </p>
+
+            <span class="tech-tag">
+                AWS CLOUD
+            </span>
+
+        </article>
+
+
+        <!-- =====================================
+             2. MICROSOFT AZURE
+        ====================================== -->
+
+        <article class="tech-card"
+                 style="--accent: #38bdf8;">
+
+            <div class="tech-logo">
+
+                <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azure/azure-original.svg"
+                    alt="Microsoft Azure">
+
+            </div>
+
+            <h3>Microsoft Azure</h3>
+
+            <p>
+                Enterprise cloud solutions using Azure
+                infrastructure, platform services,
+                security and artificial intelligence.
+            </p>
+
+            <span class="tech-tag">
+                AZURE CLOUD
+            </span>
+
+        </article>
+
+
+        <!-- =====================================
+             3. GOOGLE CLOUD PLATFORM
+        ====================================== -->
+
+        <article class="tech-card"
+                 style="--accent: #4285f4;">
+
+            <div class="tech-logo">
+
+                <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg"
+                    alt="Google Cloud">
+
+            </div>
+
+            <h3>Google Cloud Platform</h3>
+
+            <p>
+                Scalable cloud computing, Kubernetes,
+                data analytics, networking and
+                cloud-native services.
+            </p>
+
+            <span class="tech-tag">
+                GCP CLOUD
+            </span>
+
+        </article>
+
+
+        <!-- =====================================
+             4. CLOUD SECURITY
+        ====================================== -->
+
+        <article class="tech-card"
+                 style="--accent: #4ade80;">
+
+            <div class="tech-logo">
+
+                <svg viewBox="0 0 64 64"
+                     role="img"
+                     aria-label="Cloud Security Shield">
+
+                    <path
+                        d="M32 4 L56 14 V31
+                           Q54 49 32 60
+                           Q10 49 8 31 V14 Z"
+                        fill="#dcfce7"
+                        stroke="#16a34a"
+                        stroke-width="4"/>
+
+                    <path
+                        d="M20 31 L28 39 L44 23"
+                        fill="none"
+                        stroke="#16a34a"
+                        stroke-width="5"
+                        stroke-linecap="round"/>
+
+                </svg>
+
+            </div>
+
+            <h3>Cloud Security</h3>
+
+            <p>
+                Cloud security monitoring, IAM,
+                vulnerability assessment, threat hunting
+                and workload protection.
+            </p>
+
+            <span class="tech-tag">
+                CLOUD SECURITY
+            </span>
+
+        </article>
+
+
+        <!-- =====================================
+             5. DEVOPS
+        ====================================== -->
+
+        <article class="tech-card"
+                 style="--accent: #a78bfa;">
+
+            <div class="tech-logo">
+
+                <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuredevops/azuredevops-original.svg"
+                    alt="Azure DevOps">
+
+            </div>
+
+            <h3>DevOps</h3>
+
+            <p>
+                Continuous integration, continuous delivery,
+                GitOps, infrastructure automation and
+                software delivery pipelines.
+            </p>
+
+            <span class="tech-tag">
+                DEVOPS AUTOMATION
+            </span>
+
+        </article>
+
+
+        <!-- =====================================
+             6. SITE RELIABILITY ENGINEERING
+        ====================================== -->
+
+        <article class="tech-card"
+                 style="--accent: #fb923c;">
+
+            <div class="tech-logo">
+
+                <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prometheus/prometheus-original.svg"
+                    alt="Prometheus">
+
+            </div>
+
+            <h3>Site Reliability Engineering</h3>
+
+            <p>
+                Observability, reliability engineering,
+                SLI, SLO, SLA, incident management
+                and performance monitoring.
+            </p>
+
+            <span class="tech-tag">
+                SRE &amp; OBSERVABILITY
+            </span>
+
+        </article>
+
+
+        <!-- =====================================
+             7. DOCKER
+        ====================================== -->
+
+        <article class="tech-card"
+                 style="--accent: #2496ed;">
+
+            <div class="tech-logo">
+
+                <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg"
+                    alt="Docker">
+
+            </div>
+
+            <h3>Docker</h3>
+
+            <p>
+                Build, package, scan, secure and deploy
+                applications using lightweight
+                container technology.
+            </p>
+
+            <span class="tech-tag">
+                CONTAINERIZATION
+            </span>
+
+        </article>
+
+
+        <!-- =====================================
+             8. KUBERNETES
+        ====================================== -->
+
+        <article class="tech-card"
+                 style="--accent: #818cf8;">
+
+            <div class="tech-logo">
+
+                <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-original.svg"
+                    alt="Kubernetes">
+
+            </div>
+
+            <h3>Kubernetes</h3>
+
+            <p>
+                Container orchestration, deployments,
+                services, autoscaling, networking
+                and workload management.
+            </p>
+
+            <span class="tech-tag">
+                ORCHESTRATION
+            </span>
+
+        </article>
+
+
+        <!-- =====================================
+             9. RED HAT ENTERPRISE LINUX
+        ====================================== -->
+
+        <article class="tech-card"
+                 style="--accent: #ee3333;">
+
+            <div class="tech-logo">
+
+                <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redhat/redhat-original.svg"
+                    alt="Red Hat">
+
+            </div>
+
+            <h3>Red Hat Enterprise Linux</h3>
+
+            <p>
+                Enterprise Linux administration,
+                system security, networking,
+                storage and server management.
+            </p>
+
+            <span class="tech-tag">
+                LINUX ADMINISTRATION
+            </span>
+
+        </article>
+
+
+        <!-- =====================================
+             10. RED HAT ANSIBLE
+        ====================================== -->
+
+        <article class="tech-card"
+                 style="--accent: #fb7185;">
+
+            <div class="tech-logo">
+
+                <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ansible/ansible-original.svg"
+                    alt="Ansible">
+
+            </div>
+
+            <h3>Red Hat Ansible</h3>
+
+            <p>
+                Configuration management, infrastructure
+                provisioning, application deployment
+                and IT automation.
+            </p>
+
+            <span class="tech-tag">
+                IT AUTOMATION
+            </span>
+
+        </article>
+
+
+        <!-- =====================================
+             11. RED HAT OPENSHIFT
+        ====================================== -->
+
+        <article class="tech-card"
+                 style="--accent: #ee3333;">
+
+            <div class="tech-logo">
+
+                <img
+                    src="https://cdn.simpleicons.org/redhatopenshift/EE0000"
+                    alt="Red Hat OpenShift">
+
+            </div>
+
+            <h3>Red Hat OpenShift</h3>
+
+            <p>
+                Enterprise Kubernetes, container platforms,
+                application modernization and
+                hybrid-cloud deployments.
+            </p>
+
+            <span class="tech-tag">
+                ENTERPRISE KUBERNETES
+            </span>
+
+        </article>
+
+
+        <!-- =====================================
+             12. AGENTIC AI
+        ====================================== -->
+
+        <article class="tech-card"
+                 style="--accent: #2dd4bf;">
+
+            <div class="tech-logo">
+
+                <svg viewBox="0 0 64 64"
+                     role="img"
+                     aria-label="Agentic AI Network">
+
+                    <g stroke="#0d9488"
+                       stroke-width="3"
+                       fill="none">
+
+                        <path d="
+                            M32 7 L8 20 V44
+                            L32 57 L56 44 V20 Z
+                            M32 7 V32 L8 20
+                            M32 32 L56 20
+                            M32 32 L8 44
+                            M32 32 L56 44
+                            M32 32 V57
+                        "/>
+
+                    </g>
+
+                    <g fill="#0d9488">
+
+                        <circle cx="32" cy="7" r="5"/>
+                        <circle cx="8" cy="20" r="5"/>
+                        <circle cx="56" cy="20" r="5"/>
+                        <circle cx="32" cy="32" r="7"/>
+                        <circle cx="8" cy="44" r="5"/>
+                        <circle cx="56" cy="44" r="5"/>
+                        <circle cx="32" cy="57" r="5"/>
+
+                    </g>
+
+                </svg>
+
+            </div>
+
+            <h3>Agentic AI</h3>
+
+            <p>
+                Intelligent AI agents, multi-agent systems,
+                Generative AI, RAG, MCP, LangGraph
+                and autonomous workflows.
+            </p>
+
+            <span class="tech-tag">
+                ARTIFICIAL INTELLIGENCE
+            </span>
+
+        </article>
+
+
+        <!-- =====================================
+             13. JENKINS
+        ====================================== -->
+
+        <article class="tech-card"
+                 style="--accent: #fbbf24;">
+
+            <div class="tech-logo">
+
+                <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jenkins/jenkins-original.svg"
+                    alt="Jenkins">
+
+            </div>
+
+            <h3>Jenkins</h3>
+
+            <p>
+                Automated builds, testing, continuous
+                integration and continuous deployment
+                pipelines.
+            </p>
+
+            <span class="tech-tag">
+                CI/CD PIPELINES
+            </span>
+
+        </article>
+
+
+        <!-- =====================================
+             14. TERRAFORM
+        ====================================== -->
+
+        <article class="tech-card"
+                 style="--accent: #a78bfa;">
+
+            <div class="tech-logo">
+
+                <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/terraform/terraform-original.svg"
+                    alt="Terraform">
+
+            </div>
+
+            <h3>Terraform</h3>
+
+            <p>
+                Infrastructure as Code, multi-cloud
+                provisioning, reusable modules
+                and infrastructure lifecycle management.
+            </p>
+
+            <span class="tech-tag">
+                INFRASTRUCTURE AS CODE
+            </span>
+
+        </article>
+
+    </main>
+
+
+    <!-- =========================================
+         LEARNING TO PRODUCTION PIPELINE
+    ========================================== -->
+
+    <section class="journey">
+
+        <h2>From Learning to Production</h2>
+
+        <div class="pipeline">
+
+            <div class="step">Learn</div>
+
+            <div class="arrow">&#8594;</div>
+
+            <div class="step">Build</div>
+
+            <div class="arrow">&#8594;</div>
+
+            <div class="step">Automate</div>
+
+            <div class="arrow">&#8594;</div>
+
+            <div class="step">Secure</div>
+
+            <div class="arrow">&#8594;</div>
+
+            <div class="step">Deploy</div>
+
+            <div class="arrow">&#8594;</div>
+
+            <div class="step">Monitor</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer>
+
+        <h3>
+            LEARN TODAY. BUILD TOMORROW.
+        </h3>
+
+        <div class="footer-author">
+            Sanjay Kumar Verma
+        </div>
+
+        <p>
+
+            Cloud Computing |
+            DevOps |
+            Cloud Security |
+            SRE |
+            Artificial Intelligence
+
+        </p>
+
+        <p>
+            Powered by NGINX, Docker and Kubernetes
+        </p>
+
+        <div class="copyright">
+
+            &copy; 2026 Cloud, DevOps &amp; AI
+            by Sanjay Kumar Verma
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================
+         LOGO FALLBACK SCRIPT
+
+         If an external logo fails to load,
+         display the technology name instead.
+    ========================================== -->
+
+    <script>
+
+        document.querySelectorAll('.tech-logo img')
+            .forEach(function (img) {
+
+                function showFallback() {
+
+                    const parent = img.parentElement;
+
+                    if (parent) {
+
+                        parent.textContent = img.alt;
+
+                        parent.classList.add(
+                            'logo-fallback'
+                        );
+
+                    }
+
+                }
+
+                img.addEventListener(
+                    'error',
+                    showFallback
+                );
+
+                if (img.complete && !img.naturalWidth) {
+
+                    showFallback();
+
+                }
+
+            });
+
+    </script>
+
+</body>
+
+</html>

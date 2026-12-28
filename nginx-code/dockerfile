@@ -1,0 +1,16 @@
+FROM nginx:alpine
+
+LABEL maintainer="Security Lab"
+LABEL description="NGINX Container Security Monitoring Lab"
+
+RUN rm -rf /usr/share/nginx/html/*
+
+COPY index.html /usr/share/nginx/html/index.html
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]
+
+#sudo docker build -t security-lab-nginx:v1 .
+#sudo docker images
+#sudo docker run -d --name nginx-server -p 8080:80 security-lab-nginx:v1
